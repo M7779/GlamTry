@@ -1,0 +1,10 @@
+export { Hero } from "./hero";
+export { LogoStrip } from "./logo-strip";
+export { BenefitsGrid } from "./benefits-grid";
+export { TryOnDemoSection } from "./try-on-demo-section";
+export { StatsBand } from "./stats-band";
+export { ContactSection } from "./contact-section";
+export { HowItWorks } from "./how-it-works";
+export { Integrations } from "./integrations";
+export { Pricing } from "./pricing";
+export { CtaBanner } from "./cta-banner";
