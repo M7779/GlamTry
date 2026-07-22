@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || process.env.WEB3FORMS_ACCESS_KEY;
     if (!accessKey || accessKey === "your_key_here") {
       return NextResponse.json(
         { error: "WEB3FORMS_ACCESS_KEY is not set in .env.local. Please configure your Web3Forms access key." },

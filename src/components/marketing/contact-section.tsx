@@ -25,16 +25,33 @@ export function ContactSection() {
     setErrorMsg("");
 
     try {
-      const res = await fetch("/api/demo-request", {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || process.env.WEB3FORMS_ACCESS_KEY;
+      if (!accessKey || accessKey === "your_key_here") {
+        throw new Error("Access key not configured. Please set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY in environment variables.");
+      }
+
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name,
+          business_name: formData.businessName,
+          email: formData.email,
+          phone: formData.phone || "Not provided",
+          message: formData.message,
+          subject: `New GlamTry Demo Request from ${formData.businessName}`,
+          from_name: "GlamTry Platform",
+        }),
       });
 
       const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to submit request.");
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to submit request.");
       }
 
       setStatus("success");
